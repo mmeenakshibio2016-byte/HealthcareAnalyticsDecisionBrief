@@ -1,0 +1,5 @@
+CaseID,Event,Onset,OutcomeOrAdmission,ExpectednessAgainstTrainingReference,Severity,ImportantMissingInformation
+PV-201,Dizziness,2 hours after first use,Resolved same day; no treatment or hospitalisation,Expected,Not stated,Concomitant products; relevant history; other seriousness criteria
+PV-202,Appendicitis,3 weeks after first use,Hospitalisation required,Not listed as expected,Not stated,Incomplete medical history; concomitant products; further timeline
+PV-203,Mild rash,Day 4,Improved after stopping; no rechallenge,Expected,Mild,Concomitant products; relevant history; complete outcome
+PV-204,Loss of consciousness,Day 2,Emergency admission reported; inpatient status to confirm,Not listed as expected,Not stated,Concomitant products; test results; admission details; medical history

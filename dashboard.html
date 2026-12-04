@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy-aware summary of a synthetic patient sample and separate fictional safety cases.">
+  <title>Healthcare analytics | decision dashboard</title>
+  <style>
+    :root{font-family:Segoe UI,Arial,sans-serif;color:#142d3c;background:#f3f7f8;line-height:1.55;--navy:#12364a;--teal:#007f78;--cyan:#dff4f1;--muted:#526773;--line:#d5e0e4;--amber:#fff2d6}
+    *{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:#fff;padding:2.5rem max(1.25rem,calc((100vw - 1100px)/2)) 2rem}header p{max-width:760px;color:#d9e8ed}main{max-width:1100px;margin:1.5rem auto;padding:0 1.25rem}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:.3rem 0}.eyebrow{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#9be0d9}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.4rem 0}.card,section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem;box-shadow:0 3px 12px #163c4c0c}.metric{font-size:2rem;color:var(--teal);font-weight:750}.label{color:var(--muted);font-size:.94rem}.panel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;margin:1rem 0}.bar-row{display:grid;grid-template-columns:minmax(105px,1fr) 2fr 55px;gap:.6rem;align-items:center;margin:.7rem 0;font-size:.92rem}.bar{height:16px;background:#e6edef;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:20px}.bar-row strong{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:.91rem}th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}.table-wrap{overflow-x:auto}.notice{border-left:5px solid #d88a00;background:var(--amber);padding:1rem 1.1rem;border-radius:8px}.pill{display:inline-block;background:var(--cyan);color:#07544f;padding:.15rem .55rem;border-radius:20px;font-size:.8rem;font-weight:650}a{color:#006e68}footer{max-width:1100px;margin:2rem auto;padding:1rem 1.25rem;color:var(--muted)}@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-grid{grid-template-columns:1fr}}@media(max-width:420px){.grid{grid-template-columns:1fr}.bar-row{grid-template-columns:90px 1fr 48px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Training-only • synthetic data • descriptive, not predictive</div>
+  <h1>Medication follow-up: what can these records support?</h1>
+  <p>Decision question: Should follow-up target a specific medicine, or use universal medication reconciliation for readmitted cases? The patient sample and safety cases are separate and must not be joined.</p>
+</header>
+<main>
+  <div class="grid" aria-label="Key descriptive measures">
+    <article class="card"><div class="metric">10</div><div class="label">patient records reviewed</div></article>
+    <article class="card"><div class="metric">3 / 10</div><div class="label">marked readmitted (30%)</div></article>
+    <article class="card"><div class="metric">4</div><div class="label">separate fictional safety cases</div></article>
+    <article class="card"><div class="metric">2 / 4</div><div class="label">reports mention hospital/emergency admission; confirm inpatient status for PV-204</div></article>
+  </div>
+  <div class="panel-grid">
+    <section>
+      <h2>Readmission records by listed medicine</h2>
+      <p>Bars show sample rows, not incidence or medication risk. Each readmitted record is a different medicine (n=1 per listed medicine).</p>
+      <div class="bar-row"><span>Atorvastatin</span><div class="bar" role="img" aria-label="1 record, 1 readmission"><i style="width:100%"></i></div><strong>1 / 1</strong></div>
+      <div class="bar-row"><span>Ibuprofen</span><div class="bar" role="img" aria-label="1 record, 1 readmission"><i style="width:100%"></i></div><strong>1 / 1</strong></div>
+      <div class="bar-row"><span>Clopidogrel</span><div class="bar" role="img" aria-label="1 record, 1 readmission"><i style="width:100%"></i></div><strong>1 / 1</strong></div>
+      <div class="bar-row"><span>Metformin</span><div class="bar" role="img" aria-label="0 readmissions among 2 records"><i style="width:0%"></i></div><strong>0 / 2</strong></div>
+      <p class="label">The other five medicines have one record each and zero marked readmissions in this sample. Small groups are intentionally not treated as comparative rates.</p>
+    </section>
+    <section>
+      <h2>Safety case set (separate source)</h2>
+      <p><span class="pill">4 case reports</span></p>
+      <ul>
+        <li>PV-201: dizziness; expected against the training reference; resolved same day.</li>
+        <li>PV-202: appendicitis; hospitalization reported; not listed as expected.</li>
+        <li>PV-203: mild rash; expected; improved after stopping, with no rechallenge.</li>
+        <li>PV-204: loss of consciousness; emergency admission reported; admission details missing.</li>
+      </ul>
+      <p class="label">Expectedness is only a comparison with the fictional reference, not a judgment of harm or causation.</p>
+    </section>
+  </div>
+  <section>
+    <h2>Operational interpretation</h2>
+    <p><strong>Recommendation:</strong> Pilot universal medication reconciliation for readmissions, not a medicine-specific alert. The three readmissions are spread across three medicines, while the safety cases have no shared patient/product identifiers with the patient file. The evidence supports improving review and data capture, not ranking products.</p>
+    <h3>Proposed 4-week success measures</h3>
+    <ul>
+      <li>At least 90% of eligible readmissions receive medication reconciliation within 2 business days.</li>
+      <li>At least 95% of reviewed cases capture medicine, timing, concomitant products, outcome/admission status, and follow-up status.</li>
+      <li>Establish a baseline for unresolved discrepancies; review the count and resolution time at pilot end. Targets require local operational approval.</li>
+    </ul>
+  </section>
+  <section class="notice">
+    <h2>Privacy, bias, quality &amp; interpretation limits</h2>
+    <ul>
+      <li>Both sources are synthetic training material. No real patient records were used or added; no re-identification was attempted.</li>
+      <li>Patient file: 10 rows, unique IDs, all 10 columns populated. It has no readmission timeframe, comparison cohort, pharmacy fill/adherence data, or validated clinical context.</li>
+      <li>Safety set: four selected reports, not a complete registry or population denominator. PV-204 admission status and multiple clinical details are missing.</li>
+      <li>The two sources are not linkable. Do not combine their counts as one cohort, infer causation, or infer event rates, safety, efficacy, or drug effects.</li>
+      <li>No pharmacy-sales dataset was supplied; sales volume, dispensing, cost, and utilization questions are out of scope.</li>
+      <li>Small sample size and selection/recording bias make subgroup comparisons unstable. Blood pressure, cholesterol, doses, and diagnoses are displayed only as source fields—not clinically interpreted.</li>
+    </ul>
+  </section>
+  <p>Sources: <a href="https://edvyro.in/datasets/healthcare_patients_sample.csv">synthetic patient sample</a> and <a href="https://edvyro.in/datasets/source-materials/task-source-library#healthcare">governance pack / fictional safety cases</a>. <a href="executive-brief.pdf">Executive PDF</a> · <a href="presentation.html">3-minute presentation</a> · <a href="data/patient_sample.csv">patient CSV</a> · <a href="data/pv_cases.csv">safety case CSV</a>.</p>
+</main>
+<footer>Training exercise only. Not medical advice, clinical guidance, or real-world safety reporting.</footer>
+</body>
+</html>

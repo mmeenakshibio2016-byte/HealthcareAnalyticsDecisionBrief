@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three-minute decision briefing</title>
+  <style>
+    :root{font-family:Segoe UI,Arial,sans-serif;color:#142d3c;background:#102d3c;line-height:1.55}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1rem}.deck{width:min(980px,100%)}.slide{display:none;min-height:min(70vh,620px);background:#fff;border-radius:18px;padding:clamp(1.5rem,5vw,4rem);box-shadow:0 20px 70px #0005}.slide.active{display:flex;flex-direction:column;justify-content:center}.kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:700;color:#007f78}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.5rem 0 1rem}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:.5rem 0 1rem}li{margin:.65rem 0}strong{color:#006e68}.caveat{border-left:5px solid #d88a00;padding:.8rem 1rem;background:#fff2d6;border-radius:6px;margin-top:1rem}details{margin-top:1rem;font-size:.95rem;color:#425761}summary{cursor:pointer;font-weight:700}.controls{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:1rem .25rem}.controls button{min-height:44px;padding:.65rem 1rem;border:1px solid #c5d4d8;border-radius:8px;background:#fff;color:#12364a;font-weight:700;cursor:pointer}.controls button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f3bb4d;outline-offset:3px}.counter{font-variant-numeric:tabular-nums}.source{font-size:.9rem}.source a{color:#006e68}@media print{body{display:block;background:white;padding:0}.slide{display:flex!important;min-height:90vh;border-radius:0;box-shadow:none;page-break-after:always}.controls{display:none}}
+  </style>
+</head>
+<body>
+<main class="deck" aria-label="Three-minute healthcare analytics decision briefing">
+  <section class="slide active" aria-label="Slide 1 of 5">
+    <div class="kicker">Healthcare analytics • training only</div>
+    <h1>When records are sparse, review everyone—not a medicine</h1>
+    <p>Operational decision: should readmission follow-up target selected medicines, or use universal medication reconciliation?</p>
+    <p><strong>Recommendation:</strong> pilot universal reconciliation for readmitted cases, then measure whether the workflow improves review and data completeness.</p>
+    <details><summary>Speaker notes · 35 seconds</summary><p>Today’s question is deliberately operational, not clinical: with the records we have, can we justify targeting follow-up to one medicine, or is a broader review workflow more defensible? The answer is universal reconciliation for the pilot. The dataset is tiny and synthetic, and two sources cannot be linked. This recommendation is a testable workflow hypothesis, not medical advice or a claim that a medicine caused an outcome.</p></details>
+  </section>
+  <section class="slide" aria-label="Slide 2 of 5">
+    <div class="kicker">Source 1 · patient sample</div>
+    <h2>Three readmissions in ten records</h2>
+    <ul>
+      <li><strong>3/10 (30%)</strong> are marked readmitted in the supplied sample.</li>
+      <li>Those three records list three different medicines, with one record per medicine.</li>
+      <li>All 10 records have a medication entry; IDs are unique and fields are populated.</li>
+    </ul>
+    <div class="caveat">These are sample counts, not a readmission rate or a medicine comparison.</div>
+    <details><summary>Speaker notes · 35 seconds</summary><p>The patient file has ten rows. Three are marked readmitted. Each of those three rows lists a different medicine, so there is no repeated readmission signal for a product in this tiny sample. Although the file is complete at the row-and-field level, it lacks the timeframe for readmission, pharmacy fills, adherence information, and a comparison cohort. A 30 percent sample proportion should not be generalized to a real service.</p></details>
+  </section>
+  <section class="slide" aria-label="Slide 3 of 5">
+    <div class="kicker">Source 2 · fictional safety case set</div>
+    <h2>Four reports add a process signal, not a drug ranking</h2>
+    <ul>
+      <li>Four training cases: dizziness, appendicitis, rash, and loss of consciousness.</li>
+      <li>Hospitalization is explicitly reported for one; another reports emergency admission, with inpatient status to confirm.</li>
+      <li>Two events are not listed in the fictional expectedness reference; expectedness does not establish cause.</li>
+    </ul>
+    <details><summary>Speaker notes · 40 seconds</summary><p>The second source is a separate set of four fictional pharmacovigilance cases. One explicitly required hospitalization. A second describes emergency admission, but the inpatient details need confirmation before classifying it on that criterion. Two events are not listed in the exercise’s expectedness reference. Expectedness is a comparison with that fictional list, not a judgment about causality or clinical importance. These reports do not share patient or product identifiers with the patient sample, so the two sources must remain separate.</p></details>
+  </section>
+  <section class="slide" aria-label="Slide 4 of 5">
+    <div class="kicker">Decision · keep claims proportional</div>
+    <h2>Pilot universal medication reconciliation</h2>
+    <ul>
+      <li>Review every eligible readmission rather than selecting medicines from unstable n=1 groups.</li>
+      <li>Proposed 4-week targets: ≥90% reviewed within 2 business days; ≥95% of required fields captured.</li>
+      <li>Track unresolved discrepancies and resolution time after establishing a baseline.</li>
+    </ul>
+    <div class="caveat">Targets are proposed operational measures for local approval—not clinical thresholds.</div>
+    <details><summary>Speaker notes · 40 seconds</summary><p>The evidence supports testing the review process, not choosing a medication-specific alert. For a four-week pilot, the team could aim to review at least 90 percent of eligible readmissions within two business days and capture at least 95 percent of key fields: medicine, timing, concomitant products, outcome or admission status, and follow-up. Measure unresolved discrepancies and time to resolution. Establish the baseline first, and have local operational leaders approve the targets.</p></details>
+  </section>
+  <section class="slide" aria-label="Slide 5 of 5">
+    <div class="kicker">Limitations &amp; next measurement</div>
+    <h2>Do not infer safety, risk, or causation</h2>
+    <ul>
+      <li>Synthetic records only; tiny, selected samples; possible selection and recording bias.</li>
+      <li>Sources are unlinked; no pharmacy-sales file was supplied; no utilization or cost analysis.</li>
+      <li>Next: run the workflow on consecutive eligible cases, document denominators, and compare process measures to baseline.</li>
+    </ul>
+    <p class="source"><a href="README.md">Project evidence and files</a> · <a href="executive-brief.pdf">Executive PDF</a> · <a href="dashboard.html">Dashboard</a></p>
+    <details><summary>Speaker notes · 30 seconds</summary><p>Finally, these sources are synthetic and non-linkable, and the samples may reflect selection and recording bias. There is no pharmacy-sales dataset, so we cannot discuss dispensing volume, cost, or adherence. The next step is to prospectively measure the workflow on consecutive eligible cases with clear denominators, then compare process performance to baseline. No clinical safety or causal conclusion follows from this exercise.</p></details>
+  </section>
+  <nav class="controls" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">← Previous</button>
+    <span class="counter" id="counter" aria-live="polite">Slide 1 of 5</span>
+    <button type="button" id="next" aria-label="Next slide">Next →</button>
+  </nav>
+</main>
+<script>
+  (() => {
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    let active = 0;
+    const show = (index) => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, position) => {
+        slide.classList.toggle("active", position === active);
+        slide.setAttribute("aria-hidden", position === active ? "false" : "true");
+      });
+      counter.textContent = `Slide ${active + 1} of ${slides.length}`;
+    };
+    document.getElementById("previous").addEventListener("click", () => show(active - 1));
+    document.getElementById("next").addEventListener("click", () => show(active + 1));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") show(active + 1);
+      if (event.key === "ArrowLeft") show(active - 1);
+    });
+  })();
+</script>
+</body>
+</html>
