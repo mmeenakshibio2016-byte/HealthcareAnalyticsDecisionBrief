@@ -15,6 +15,10 @@
 - [Synthetic patient sample](data/patient_sample.csv)
 - [Fictional safety case sample](data/pv_cases.csv)
 
+## Regenerate the PDF
+
+Install the Python dependency with `python -m pip install -r requirements.txt`, then run `python tools/generate_brief.py` from the repository root.
+
 ## Evidence and success measures
 
 - Patient sample: 10 records; 3 marked readmitted (30%). Each of those three records lists a different medicine (n=1 per medicine).
