@@ -5,64 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Three-minute decision briefing</title>
   <style>
-    :root{font-family:Segoe UI,Arial,sans-serif;color:#142d3c;background:#102d3c;line-height:1.55}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1rem}.deck{width:min(980px,100%)}.slide{display:none;min-height:min(70vh,620px);background:#fff;border-radius:18px;padding:clamp(1.5rem,5vw,4rem);box-shadow:0 20px 70px #0005}.slide.active{display:flex;flex-direction:column;justify-content:center}.kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:700;color:#007f78}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.5rem 0 1rem}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:.5rem 0 1rem}li{margin:.65rem 0}strong{color:#006e68}.caveat{border-left:5px solid #d88a00;padding:.8rem 1rem;background:#fff2d6;border-radius:6px;margin-top:1rem}details{margin-top:1rem;font-size:.95rem;color:#425761}summary{cursor:pointer;font-weight:700}.controls{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:1rem .25rem}.controls button{min-height:44px;padding:.65rem 1rem;border:1px solid #c5d4d8;border-radius:8px;background:#fff;color:#12364a;font-weight:700;cursor:pointer}.controls button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f3bb4d;outline-offset:3px}.counter{font-variant-numeric:tabular-nums}.source{font-size:.9rem}.source a{color:#006e68}@media print{body{display:block;background:white;padding:0}.slide{display:flex!important;min-height:90vh;border-radius:0;box-shadow:none;page-break-after:always}.controls{display:none}}
+    :root{font-family:Segoe UI,Arial,sans-serif;color:#142d3c;background:#102d3c;line-height:1.55}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1rem}.deck{width:min(980px,100%)}.slide{display:none;min-height:min(70vh,620px);background:#fff;border-radius:18px;padding:clamp(1.5rem,5vw,4rem);box-shadow:0 20px 70px #0005}.slide.active{display:flex;flex-direction:column;justify-content:center}.kicker{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;font-weight:700;color:#007f78}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.5rem 0 1rem}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:.5rem 0 1rem}li{margin:.65rem 0}strong{color:#006e68}.caveat{border-left:5px solid #d88a00;padding:.8rem 1rem;background:#fff2d6;border-radius:6px;margin-top:1rem}.slide-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.5rem 0}.slide-table th,.slide-table td{text-align:left;padding:.45rem;border-bottom:1px solid #d5e0e4;vertical-align:top}.slide-table th{color:#12364a}.table-note{font-size:.88rem;color:#526773}details{margin-top:1rem;font-size:.95rem;color:#425761}summary{cursor:pointer;font-weight:700}.controls{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:1rem .25rem}.controls button{min-height:44px;padding:.65rem 1rem;border:1px solid #c5d4d8;border-radius:8px;background:#fff;color:#12364a;font-weight:700;cursor:pointer}.controls button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f3bb4d;outline-offset:3px}.counter{font-variant-numeric:tabular-nums}.source{font-size:.9rem}.source a{color:#006e68}@media(max-width:600px){.slide{min-height:70vh}.slide-table{font-size:.8rem}.slide-table th,.slide-table td{padding:.35rem}}@media print{body{display:block;background:white;padding:0}.slide{display:flex!important;min-height:90vh;border-radius:0;box-shadow:none;page-break-after:always}.controls{display:none}}
   </style>
 </head>
 <body>
 <main class="deck" aria-label="Three-minute healthcare analytics decision briefing">
-  <section class="slide active" aria-label="Slide 1 of 5">
+  <section class="slide active" aria-label="Slide 1 of 6">
     <div class="kicker">Healthcare analytics • training only</div>
     <h1>When records are sparse, review everyone—not a medicine</h1>
     <p>Operational decision: should readmission follow-up target selected medicines, or use universal medication reconciliation?</p>
     <p><strong>Recommendation:</strong> pilot universal reconciliation for readmitted cases, then measure whether the workflow improves review and data completeness.</p>
-    <details><summary>Speaker notes · 35 seconds</summary><p>Today’s question is deliberately operational, not clinical: with the records we have, can we justify targeting follow-up to one medicine, or is a broader review workflow more defensible? The answer is universal reconciliation for the pilot. The dataset is tiny and synthetic, and two sources cannot be linked. This recommendation is a testable workflow hypothesis, not medical advice or a claim that a medicine caused an outcome.</p></details>
+    <details><summary>Speaker notes · 25 seconds</summary><p>Today’s question is operational, not clinical: can these records justify targeting follow-up to one medicine, or is a broader review workflow more defensible? I recommend testing universal reconciliation. This is a workflow hypothesis based on a tiny synthetic sample—not medical advice or a claim about medicine effects.</p></details>
   </section>
-  <section class="slide" aria-label="Slide 2 of 5">
+  <section class="slide" aria-label="Slide 2 of 6">
     <div class="kicker">Source 1 · patient sample</div>
-    <h2>Three readmissions in ten records</h2>
+    <h2>Start with the denominator: 3 of 10 records</h2>
     <ul>
-      <li><strong>3/10 (30%)</strong> are marked readmitted in the supplied sample.</li>
-      <li>Those three records list three different medicines, with one record per medicine.</li>
-      <li>All 10 records have a medication entry; IDs are unique and fields are populated.</li>
+      <li><strong>3/10 (30%)</strong> are marked readmitted in this file; this is a sample proportion, not a population rate.</li>
+      <li>10 unique IDs; all 10 supplied fields populated.</li>
+      <li>No readmission timeframe, comparator cohort, or pharmacy fill/adherence data.</li>
     </ul>
-    <div class="caveat">These are sample counts, not a readmission rate or a medicine comparison.</div>
-    <details><summary>Speaker notes · 35 seconds</summary><p>The patient file has ten rows. Three are marked readmitted. Each of those three rows lists a different medicine, so there is no repeated readmission signal for a product in this tiny sample. Although the file is complete at the row-and-field level, it lacks the timeframe for readmission, pharmacy fills, adherence information, and a comparison cohort. A 30 percent sample proportion should not be generalized to a real service.</p></details>
+    <div class="caveat">All calculations below are descriptive counts from this file. No causal, predictive, or clinical interpretation.</div>
+    <details><summary>Speaker notes · 30 seconds</summary><p>The source has ten rows and three are marked readmitted, so the file-level proportion is 30 percent. All IDs are unique and values are present, but complete rows do not mean complete context. We do not know the readmission timeframe, have a comparison cohort, or have dispensing and adherence data. So 30 percent is not an estimate for a real population.</p></details>
   </section>
-  <section class="slide" aria-label="Slide 3 of 5">
+  <section class="slide" aria-label="Slide 3 of 6">
+    <div class="kicker">Analysis · patient-record cross-tabs</div>
+    <h2>Three flags, three different listed medicines</h2>
+    <table class="slide-table">
+      <thead><tr><th>Readmitted record</th><th>Listed medicine</th><th>Diagnosis</th></tr></thead>
+      <tbody>
+        <tr><td>Record A</td><td>Atorvastatin</td><td>Heart Disease</td></tr>
+        <tr><td>Record B</td><td>Ibuprofen</td><td>Osteoarthritis</td></tr>
+        <tr><td>Record C</td><td>Clopidogrel</td><td>Heart Disease</td></tr>
+      </tbody>
+    </table>
+    <p>By diagnosis: Heart Disease <strong>2/2</strong>; Osteoarthritis <strong>1/1</strong>; each other diagnosis <strong>0/1 or 0/2</strong>. Metformin is <strong>0/2</strong>; each other non-flagged medicine is <strong>0/1</strong>.</p>
+    <div class="caveat">Tiny denominators and no context make these unstable counts—not comparative risk signals. The patient CSV is synthetic.</div>
+    <details><summary>Speaker notes · 35 seconds</summary><p>Looking at the three flagged rows, each lists a different medicine: atorvastatin, ibuprofen, and clopidogrel. Two records share the heart disease label, but that is only two rows. Other diagnosis and medicine groups have one or two observations. These cross-tabs tell us where the sample’s flags sit, but their denominators are far too small to rank diagnoses or products. We avoid demographic subgrouping for the same reason.</p></details>
+  </section>
+  <section class="slide" aria-label="Slide 4 of 6">
     <div class="kicker">Source 2 · fictional safety case set</div>
-    <h2>Four reports add a process signal, not a drug ranking</h2>
-    <ul>
-      <li>Four training cases: dizziness, appendicitis, rash, and loss of consciousness.</li>
-      <li>Hospitalization is explicitly reported for one; another reports emergency admission, with inpatient status to confirm.</li>
-      <li>Two events are not listed in the fictional expectedness reference; expectedness does not establish cause.</li>
-    </ul>
-    <details><summary>Speaker notes · 40 seconds</summary><p>The second source is a separate set of four fictional pharmacovigilance cases. One explicitly required hospitalization. A second describes emergency admission, but the inpatient details need confirmation before classifying it on that criterion. Two events are not listed in the exercise’s expectedness reference. Expectedness is a comparison with that fictional list, not a judgment about causality or clinical importance. These reports do not share patient or product identifiers with the patient sample, so the two sources must remain separate.</p></details>
+    <h2>Two of four cases mention admission</h2>
+    <table class="slide-table">
+      <thead><tr><th>Case</th><th>Event</th><th>In supplied reference?</th><th>Outcome note</th></tr></thead>
+      <tbody>
+        <tr><td>PV-201</td><td>Dizziness</td><td>Yes</td><td>Resolved same day</td></tr>
+        <tr><td>PV-202</td><td>Appendicitis</td><td>No</td><td>Hospitalisation reported</td></tr>
+        <tr><td>PV-203</td><td>Mild rash</td><td>Yes</td><td>Improved after stopping</td></tr>
+        <tr><td>PV-204</td><td>Loss of consciousness</td><td>No</td><td>Emergency admission; details missing</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">“In supplied reference” means only listed among expected events for the fictional exercise. Admission status for PV-204 needs confirmation.</p>
+    <div class="caveat">This selected case set has no population denominator and is not linked to the patient sample.</div>
+    <details><summary>Speaker notes · 35 seconds</summary><p>The separate safety pack lists four fictional reports. Two events are included in the exercise’s expectedness reference and two are not. One case explicitly says hospitalization was required; another says emergency admission, with inpatient details missing. Expectedness is not causality. And because the case set has no population denominator and no link to patient rows, it cannot be used to calculate rates or connect events to the listed medicines.</p></details>
   </section>
-  <section class="slide" aria-label="Slide 4 of 5">
-    <div class="kicker">Decision · keep claims proportional</div>
-    <h2>Pilot universal medication reconciliation</h2>
+  <section class="slide" aria-label="Slide 5 of 6">
+    <div class="kicker">Synthesis · what the evidence supports</div>
+    <h2>Test a universal process, not a targeted alert</h2>
     <ul>
-      <li>Review every eligible readmission rather than selecting medicines from unstable n=1 groups.</li>
-      <li>Proposed 4-week targets: ≥90% reviewed within 2 business days; ≥95% of required fields captured.</li>
-      <li>Track unresolved discrepancies and resolution time after establishing a baseline.</li>
+      <li>Patient source: 3/10 flagged; all three have different medicines.</li>
+      <li>Safety source: 2/4 mention hospital/emergency admission.</li>
+      <li>No shared patient or product key: do not join the counts or infer a medicine-outcome link.</li>
+      <li>Operational hypothesis: universal reconciliation may improve timely review and data completeness.</li>
     </ul>
-    <div class="caveat">Targets are proposed operational measures for local approval—not clinical thresholds.</div>
-    <details><summary>Speaker notes · 40 seconds</summary><p>The evidence supports testing the review process, not choosing a medication-specific alert. For a four-week pilot, the team could aim to review at least 90 percent of eligible readmissions within two business days and capture at least 95 percent of key fields: medicine, timing, concomitant products, outcome or admission status, and follow-up. Measure unresolved discrepancies and time to resolution. Establish the baseline first, and have local operational leaders approve the targets.</p></details>
+    <div class="caveat">Proposed 4-week measures: ≥90% reviewed within 2 business days; ≥95% of required fields captured. Confirm targets and baseline locally.</div>
+    <details><summary>Speaker notes · 30 seconds</summary><p>The combined interpretation is intentionally modest. Each source indicates that review and follow-up documentation could be worth measuring, but no patient or product can be matched across them. A practical test is a universal reconciliation workflow for eligible readmissions. Proposed success measures are timely review and completion of required fields; establish baseline and locally approve the thresholds first.</p></details>
   </section>
-  <section class="slide" aria-label="Slide 5 of 5">
+  <section class="slide" aria-label="Slide 6 of 6">
     <div class="kicker">Limitations &amp; next measurement</div>
     <h2>Do not infer safety, risk, or causation</h2>
     <ul>
-      <li>Synthetic records only; tiny, selected samples; possible selection and recording bias.</li>
-      <li>Sources are unlinked; no pharmacy-sales file was supplied; no utilization or cost analysis.</li>
-      <li>Next: run the workflow on consecutive eligible cases, document denominators, and compare process measures to baseline.</li>
+      <li>Synthetic records; tiny, selected samples; possible selection and recording bias.</li>
+      <li>No pharmacy-sales file: no volume, dispensing, cost, or utilization analysis.</li>
+      <li>Next: use consecutive eligible cases, record denominators, and compare workflow measures to baseline.</li>
     </ul>
-    <p class="source"><a href="README.md">Project evidence and files</a> · <a href="executive-brief.pdf">Executive PDF</a> · <a href="dashboard.html">Dashboard</a></p>
-    <details><summary>Speaker notes · 30 seconds</summary><p>Finally, these sources are synthetic and non-linkable, and the samples may reflect selection and recording bias. There is no pharmacy-sales dataset, so we cannot discuss dispensing volume, cost, or adherence. The next step is to prospectively measure the workflow on consecutive eligible cases with clear denominators, then compare process performance to baseline. No clinical safety or causal conclusion follows from this exercise.</p></details>
+    <p class="source"><a href="README.md">Project evidence and files</a> · <a href="executive-brief.pdf">Executive PDF</a> · <a href="dashboard.html">Analytical dashboard</a></p>
+    <details><summary>Speaker notes · 25 seconds</summary><p>Both sources are synthetic and non-linkable. The samples may have selection and recording bias. Without pharmacy sales, we cannot analyze dispensing, cost, or utilization. The next step is a prospective process pilot with consecutive cases and clear denominators—not a clinical conclusion. The claims remain descriptive and exploratory.</p></details>
   </section>
   <nav class="controls" aria-label="Presentation controls">
     <button type="button" id="previous" aria-label="Previous slide">← Previous</button>
-    <span class="counter" id="counter" aria-live="polite">Slide 1 of 5</span>
+    <span class="counter" id="counter" aria-live="polite">Slide 1 of 6</span>
     <button type="button" id="next" aria-label="Next slide">Next →</button>
   </nav>
 </main>

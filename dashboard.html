@@ -7,7 +7,7 @@
   <title>Healthcare analytics | decision dashboard</title>
   <style>
     :root{font-family:Segoe UI,Arial,sans-serif;color:#142d3c;background:#f3f7f8;line-height:1.55;--navy:#12364a;--teal:#007f78;--cyan:#dff4f1;--muted:#526773;--line:#d5e0e4;--amber:#fff2d6}
-    *{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:#fff;padding:2.5rem max(1.25rem,calc((100vw - 1100px)/2)) 2rem}header p{max-width:760px;color:#d9e8ed}main{max-width:1100px;margin:1.5rem auto;padding:0 1.25rem}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:.3rem 0}.eyebrow{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#9be0d9}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.4rem 0}.card,section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem;box-shadow:0 3px 12px #163c4c0c}.metric{font-size:2rem;color:var(--teal);font-weight:750}.label{color:var(--muted);font-size:.94rem}.panel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;margin:1rem 0}.bar-row{display:grid;grid-template-columns:minmax(105px,1fr) 2fr 55px;gap:.6rem;align-items:center;margin:.7rem 0;font-size:.92rem}.bar{height:16px;background:#e6edef;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:20px}.bar-row strong{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:.91rem}th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}.table-wrap{overflow-x:auto}.notice{border-left:5px solid #d88a00;background:var(--amber);padding:1rem 1.1rem;border-radius:8px}.pill{display:inline-block;background:var(--cyan);color:#07544f;padding:.15rem .55rem;border-radius:20px;font-size:.8rem;font-weight:650}a{color:#006e68}footer{max-width:1100px;margin:2rem auto;padding:1rem 1.25rem;color:var(--muted)}@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-grid{grid-template-columns:1fr}}@media(max-width:420px){.grid{grid-template-columns:1fr}.bar-row{grid-template-columns:90px 1fr 48px}}
+    *{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:#fff;padding:2.5rem max(1.25rem,calc((100vw - 1100px)/2)) 2rem}header p{max-width:760px;color:#d9e8ed}main{max-width:1100px;margin:1.5rem auto;padding:0 1.25rem}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:.3rem 0}.eyebrow{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#9be0d9}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.4rem 0}.card,section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem;box-shadow:0 3px 12px #163c4c0c}.metric{font-size:2rem;color:var(--teal);font-weight:750}.label{color:var(--muted);font-size:.94rem}.panel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;margin:1rem 0}.panel-grid>*{min-width:0}.bar-row{display:grid;grid-template-columns:minmax(105px,1fr) 2fr 55px;gap:.6rem;align-items:center;margin:.7rem 0;font-size:.92rem}.bar{height:16px;background:#e6edef;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:20px}.bar-row strong{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:.91rem}th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}.table-wrap{overflow-x:auto;min-width:0}.notice{border-left:5px solid #d88a00;background:var(--amber);padding:1rem 1.1rem;border-radius:8px}.pill{display:inline-block;background:var(--cyan);color:#07544f;padding:.15rem .55rem;border-radius:20px;font-size:.8rem;font-weight:650}a{color:#006e68}footer{max-width:1100px;margin:2rem auto;padding:1rem 1.25rem;color:var(--muted)}@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-grid{grid-template-columns:1fr}}@media(max-width:420px){.grid{grid-template-columns:1fr}.bar-row{grid-template-columns:90px 1fr 48px}}
   </style>
 </head>
 <body>
@@ -17,32 +17,76 @@
   <p>Decision question: Should follow-up target a specific medicine, or use universal medication reconciliation for readmitted cases? The patient sample and safety cases are separate and must not be joined.</p>
 </header>
 <main>
-  <div class="grid" aria-label="Key descriptive measures">
+  <div class="grid" aria-label="Analysis measures">
     <article class="card"><div class="metric">10</div><div class="label">patient records reviewed</div></article>
     <article class="card"><div class="metric">3 / 10</div><div class="label">marked readmitted (30%)</div></article>
     <article class="card"><div class="metric">4</div><div class="label">separate fictional safety cases</div></article>
-    <article class="card"><div class="metric">2 / 4</div><div class="label">reports mention hospital/emergency admission; confirm inpatient status for PV-204</div></article>
+    <article class="card"><div class="metric">2 / 4</div><div class="label">safety cases mention hospital/emergency admission; confirm inpatient status for PV-204</div></article>
   </div>
+  <section>
+    <h2>Analysis 1 · Patient records: where are the readmission flags?</h2>
+    <p>Within this 10-row file, 3 records are marked readmitted. The table shows raw counts with denominators. These tiny sample fractions are not medicine or diagnosis risk estimates.</p>
+    <div class="panel-grid">
+      <div class="table-wrap">
+        <h3>By listed medicine</h3>
+        <table>
+          <thead><tr><th>Medicine</th><th>Readmitted / records</th></tr></thead>
+          <tbody>
+            <tr><td>Atorvastatin</td><td>1 / 1</td></tr>
+            <tr><td>Clopidogrel</td><td>1 / 1</td></tr>
+            <tr><td>Ibuprofen</td><td>1 / 1</td></tr>
+            <tr><td>Metformin</td><td>0 / 2</td></tr>
+            <tr><td>Amlodipine</td><td>0 / 1</td></tr>
+            <tr><td>Albuterol</td><td>0 / 1</td></tr>
+            <tr><td>Lisinopril</td><td>0 / 1</td></tr>
+            <tr><td>Cetirizine</td><td>0 / 1</td></tr>
+            <tr><td>Levothyroxine</td><td>0 / 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <h3>By diagnosis</h3>
+        <table>
+          <thead><tr><th>Diagnosis</th><th>Readmitted / records</th></tr></thead>
+          <tbody>
+            <tr><td>Heart Disease</td><td>2 / 2</td></tr>
+            <tr><td>Osteoarthritis</td><td>1 / 1</td></tr>
+            <tr><td>Type 2 Diabetes</td><td>0 / 2</td></tr>
+            <tr><td>Hypertension</td><td>0 / 2</td></tr>
+            <tr><td>Asthma</td><td>0 / 1</td></tr>
+            <tr><td>Allergic Rhinitis</td><td>0 / 1</td></tr>
+            <tr><td>Hypothyroidism</td><td>0 / 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="notice"><strong>Interpretation:</strong> The readmission flags occur in three different medicine records. Heart disease appears in two flagged records, but n=2 is far too small for a stable comparison. Do not target medicines or diagnoses based on these counts.</p>
+  </section>
   <div class="panel-grid">
     <section>
-      <h2>Readmission records by listed medicine</h2>
-      <p>Bars show sample rows, not incidence or medication risk. Each readmitted record is a different medicine (n=1 per listed medicine).</p>
-      <div class="bar-row"><span>Atorvastatin</span><div class="bar" role="img" aria-label="1 record, 1 readmission"><i style="width:100%"></i></div><strong>1 / 1</strong></div>
-      <div class="bar-row"><span>Ibuprofen</span><div class="bar" role="img" aria-label="1 record, 1 readmission"><i style="width:100%"></i></div><strong>1 / 1</strong></div>
-      <div class="bar-row"><span>Clopidogrel</span><div class="bar" role="img" aria-label="1 record, 1 readmission"><i style="width:100%"></i></div><strong>1 / 1</strong></div>
-      <div class="bar-row"><span>Metformin</span><div class="bar" role="img" aria-label="0 readmissions among 2 records"><i style="width:0%"></i></div><strong>0 / 2</strong></div>
-      <p class="label">The other five medicines have one record each and zero marked readmissions in this sample. Small groups are intentionally not treated as comparative rates.</p>
+      <h2>Analysis 2 · Safety case descriptions</h2>
+      <p>These four fictional reports are a different source—not linked to any patient row.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th>Reported event</th><th>In supplied reference?</th><th>Outcome detail</th></tr></thead>
+          <tbody>
+            <tr><td>PV-201</td><td>Dizziness</td><td>Yes</td><td>Resolved same day; no treatment or hospitalisation</td></tr>
+            <tr><td>PV-202</td><td>Appendicitis</td><td>No</td><td>Hospitalisation reported</td></tr>
+            <tr><td>PV-203</td><td>Mild rash</td><td>Yes</td><td>Improved after stopping; no rechallenge</td></tr>
+            <tr><td>PV-204</td><td>Loss of consciousness</td><td>No</td><td>Emergency admission reported; inpatient details unknown</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="label">“In reference” only compares the event to the exercise’s fictional expectedness list. It does not assess causality or population risk.</p>
     </section>
     <section>
-      <h2>Safety case set (separate source)</h2>
-      <p><span class="pill">4 case reports</span></p>
+      <h2>Analysis 3 · What the sources jointly support</h2>
       <ul>
-        <li>PV-201: dizziness; expected against the training reference; resolved same day.</li>
-        <li>PV-202: appendicitis; hospitalization reported; not listed as expected.</li>
-        <li>PV-203: mild rash; expected; improved after stopping, with no rechallenge.</li>
-        <li>PV-204: loss of consciousness; emergency admission reported; admission details missing.</li>
+        <li><strong>Patient file:</strong> 3/10 readmitted; all three records list a different medicine.</li>
+        <li><strong>Safety set:</strong> 2/4 mention hospital/emergency admission; PV-204 admission status needs confirmation.</li>
+        <li><strong>Data relationship:</strong> no common patient or product key, so these counts cannot be combined or correlated.</li>
       </ul>
-      <p class="label">Expectedness is only a comparison with the fictional reference, not a judgment of harm or causation.</p>
+      <p><strong>Decision implication:</strong> Test a universal medication-reconciliation workflow for eligible readmissions rather than selecting a medicine alert from these samples.</p>
     </section>
   </div>
   <section>
